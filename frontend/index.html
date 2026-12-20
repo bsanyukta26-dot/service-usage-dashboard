@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Usage Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1>Service Usage Dashboard</h1>
+            <p>Monitor service activity and operational performance</p>
+        </div>
+        <span class="status">● System Overview</span>
+    </header>
+
+    <main class="container">
+        <section class="toolbar">
+            <div>
+                <h2>Overview</h2>
+                <p>Usage data from October 2026</p>
+            </div>
+
+            <div class="filter">
+                <label for="service-filter">Filter by service</label>
+                <select id="service-filter">
+                    <option value="">All services</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="metrics">
+            <article class="metric-card">
+                <p>Total Requests</p>
+                <h2 id="total-requests">--</h2>
+                <span>Requests received</span>
+            </article>
+
+            <article class="metric-card">
+                <p>Error Rate</p>
+                <h2 id="error-rate">--</h2>
+                <span>Percentage of requests with errors</span>
+            </article>
+
+            <article class="metric-card">
+                <p>Total Cost</p>
+                <h2 id="total-cost">--</h2>
+                <span>Valid recorded cost in USD</span>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Daily Request Activity</h2>
+            <p class="subtitle">Total requests received each day</p>
+            <div id="usage-chart" class="chart"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Usage Records</h2>
+            <p class="subtitle">Daily service-level information</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Service</th>
+                            <th>Region</th>
+                            <th>Requests</th>
+                            <th>Errors</th>
+                            <th>P95 (ms)</th>
+                            <th>Cost (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usage-table">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel quality-panel">
+            <h2>Data Quality</h2>
+            <p id="quality-message">Loading data quality information...</p>
+        </section>
+
+        <p id="message" class="message"></p>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
